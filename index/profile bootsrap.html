@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>موقع شخصي احترافي متحرك</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --main: #1565c0;
+      --main-light: #42a5f5;
+      --accent: #ffbe30;
+      --card-bg: #f6f6fa;
+      --text: #212121;
+      --head: #fff;
+    }
+    body {
+      font-family: 'Cairo', Arial, sans-serif;
+      background: linear-gradient(120deg, var(--main-light) 15%, var(--main) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a.nav-link,
+    .navbar-brand {
+      color: var(--main);
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+    a.nav-link.active,
+    a.nav-link:hover {
+      color: var(--main-light);
+    }
+    .btn-custom {
+      background-color: var(--main);
+      color: #fff;
+      border-radius: 30px;
+      padding: 0.6rem 1.8rem;
+      font-weight: bold;
+      border: 2px solid transparent;
+      transition: 0.4s;
+    }
+    .btn-custom:hover {
+      background-color: var(--main-light);
+      color: var(--head);
+      border-color: var(--main);
+    }
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--main-light);
+      box-shadow: 0 5px 30px rgba(66, 165, 245, 0.52);
+      background: var(--main);
+      margin: 0 auto 1.25rem auto;
+      display: block;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--main);
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+      border-bottom: 1.5px solid rgba(66, 165, 245, 0.33);
+      padding-bottom: 8px;
+      text-align: center;
+    }
+    .card-custom {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 4px 20px rgba(21, 101, 192, 0.13);
+      color: var(--main);
+      transition: all 0.3s ease;
+      border: 1.5px solid var(--main-light);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card-custom:hover {
+      box-shadow: 0 13px 38px rgba(21, 101, 192, 0.32);
+      background: var(--main-light);
+      color: #fff;
+      border: 2px solid var(--main);
+      transform: scale(1.05) rotate(-2deg);
+    }
+    .project-img {
+      width: 90px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--main-light);
+      background: var(--main-light);
+      margin: 0 auto 0.5rem auto;
+      display: block;
+    }
+    .intro-section, .main-section {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 3rem 2rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 38px rgba(21, 101, 192, 0.27);
+      border: 1.5px solid var(--main-light);
+    }
+    .intro-section h1 {
+      color: var(--main);
+      font-weight: 700;
+      text-shadow: 0 2px 32px rgba(66, 165, 245, 0.57);
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+      font-size: 2.3rem;
+    }
+    .intro-section h2 {
+      color: var(--main-light);
+      opacity: 0.94;
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .intro-section p {
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+    /* أيقونات التواصل */
+    .d-flex.gap-3 a img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .d-flex.gap-3 a:hover img {
+      transform: scale(1.12);
+      box-shadow: 0 0 8px #1565c077;
+    }
+    .contact-form {
+      background: var(--main-light);
+      border-radius: 22px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 3px 22px rgba(21, 101, 192, 0.33);
+      border: 1.5px solid var(--main);
+      max-width: 550px;
+      margin: 3rem auto;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 7px;
+      border: none;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--main);
+      box-shadow: 0 2px 9px rgba(66, 165, 245, 0.2);
+      outline: none;
+      transition: box-shadow 0.16s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      box-shadow: 0 4px 21px rgba(21, 101, 192, 0.29);
+    }
+    .contact-form button {
+      background: var(--main);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 9px;
+      border: none;
+      padding: 0.6rem 2rem;
+      box-shadow: 0 4px 19px rgba(21, 101, 192, 0.27);
+      cursor: pointer;
+      transition: background 0.17s, box-shadow 0.18s;
+      width: 100%;
+    }
+    .contact-form button:hover {
+      background: var(--main-light);
+      box-shadow: 0 10px 38px rgba(66, 165, 245, 0.44);
+      color: var(--main);
+    }
+  </style>
+</head>
+<body>
+    
+  <!-- شريط التنقل -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top rounded-bottom" style="border-radius: 0 0 22px 22px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="img/Online worldj.gif" alt="شعار شخصي" class="rounded-circle" style="width:56px; height:56px; border: 2px solid var(--main-light); box-shadow: 0 1px 14px rgba(66,165,245,0.26); background: var(--main);" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="تبديل التنقل">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#intro">الرئيسية</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">الخدمات</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects">المشاريع</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#certificates">الشهادات</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">تواصل معي</a>
+          </li>
+        </ul>
+        <a href="cv2.html" class="btn btn-custom">Download CV</a>
+      </div>
+    </div>
+  </nav>
+  <!-- مقدمة -->
+  <section id="intro" class="intro-section main-section text-center container">
+    <img src="img/my img 2.jpeg" alt="صورة شخصية" class="profile-pic" />
+    <h1>جارالله السروري</h1>
+    <h2>مطور ويب ومصمم واجهات عصرية</h2>
+    <p>أبهر زوار الموقع بالتفاعل والألوان المميزة مع تجربة استخدام لا تُنسى!</p>
+  </section>
+  
+  <!-- الخدمات -->
+  <section id="services" class="services-section main-section container">
+    <div class="section-title">الخدمات</div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-4 text-center">
+          تصميم واجهات مبتكرة
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-4 text-center">
+          تطوير مواقع تفاعلية
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-4 text-center">
+          برمجة تطبيقات حديثة
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-4 text-center">
+          تحسين السيو والأداء
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-4 text-center">
+          استشارات هندسية وتقنية
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- المشاريع -->
+  <section id="projects" class="projects-section main-section container">
+    <div class="section-title">المشاريع</div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-3 text-center">
+          <img src="img/Innovation-amico.png" alt="مشروع 1" class="project-img" />
+          <div class="h5 mt-2 text-primary">منصة تدوين مبتكرة</div>
+          <p class="text-secondary">مشاركة مميزة تجمع التصميم والتفاعل العصري.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-3 text-center">
+          <img src="img/Online world-cuate.png" alt="مشروع 2" class="project-img" />
+          <div class="h5 mt-2 text-primary">موقع خدمات سريع</div>
+          <p class="text-secondary">تنقل وانسيابية تتيح للعملاء الوصول بسرعة للخدمات.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-custom p-3 text-center">
+          <img src="img/Programming-amico.png" alt="مشروع 3" class="project-img" />
+          <div class="h5 mt-2 text-primary">تطبيق إدارة مرن</div>
+          <p class="text-secondary">تحكم ذكي للمهام بواجهة سلسة وألوان متغيرة رائعة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- الشهادات -->
+  <section id="certificates" class="certificates-section main-section container">
+    <div class="section-title">الشهادات</div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 col-md-3">
+        <div class="card card-custom p-3 text-center">
+          Web Developer Expert
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card card-custom p-3 text-center">
+          UI Designer
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card card-custom p-3 text-center">
+          JavaScript Pro
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card card-custom p-3 text-center">
+          Digital Marketing
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- تواصل معي -->
+  <section id="contact" class="social-section main-section container">
+    <div class="section-title">تواصل معي</div>
+    <div class="d-flex justify-content-center align-items-center flex-row gap-3 mb-4" style="gap:10px;">
+      <a href="#"><img src="img/facebook (1).png" alt="Facebook" /></a>
+      <a href="#"><img src="img/enst.png" alt="Instagram" /></a>
+      <a href="#"><img src="img/whats.png" alt="WhatsApp" /></a>
+      <a href="https://www.youtube.com/" target="_blank"><img src="img/youtop.png" alt="YouTube" /></a>
+    </div>
+    <form class="contact-form" action="#" method="POST" onsubmit="showMsg(event)">
+      <input type="text" name="name" placeholder="الاسم الكامل" required />
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+      <textarea name="message" rows="4" placeholder="اكتب رسالتك..." required></textarea>
+      <button type="submit">إرسال</button>
+      <div class="response-message" id="response-msg" style="display:none; margin-top:1rem; color: green;"></div>
+    </form>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    window.addEventListener("scroll", function () {
+      document.querySelectorAll(".main-section").forEach(function (el) {
+        var top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add("reveal");
+        }
+      });
+    });
+    window.onload = function () {
+      document.querySelectorAll(".main-section").forEach(function (el, i) {
+        setTimeout(() => {
+          el.classList.add("reveal");
+        }, i * 280);
+      });
+    };
+    function showMsg(e) {
+      e.preventDefault();
+      const msg = document.getElementById("response-msg");
+      msg.style.display = "block";
+      msg.innerHTML = "شكراً لتواصلك معنا! تم إرسال رسالتك بنجاح وسيتم الرد عليك قريباً.";
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, 4000);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
